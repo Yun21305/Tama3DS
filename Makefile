@@ -33,7 +33,7 @@ include $(DEVKITARM)/3ds_rules
 #---------------------------------------------------------------------------------
 TARGET		:=	Tama3DS
 APP_TITLE	:=	Tama3DS
-APP_DESCRIPTION	:=	IrDA sender for Tamagotchi
+APP_DESCRIPTION	:=	Tamagotchi P's and 4U transfer tool
 APP_AUTHOR	:=	@Yun21305
 ICON		:=	assets/icon.png
 BUILD		:=	build
@@ -235,7 +235,7 @@ endif
 #---------------------------------------------------------------------------------
 # CIA packaging:  make cia
 # needs bannertool + makerom in PATH (see README). Assets in ./assets:
-#   icon.png 48x48, banner.png 256x128, banner.wav (<=3 s, 16-bit PCM)
+#   icon.png 48x48, banner.cgfx, banner.wav (<=3 s, 16-bit PCM)
 #---------------------------------------------------------------------------------
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 APP_UNIQUE_ID	:=	0xF7A3A
@@ -243,11 +243,11 @@ ASSETS		:=	$(TOPDIR)/assets
 
 .PHONY: cia
 cia: all
-	@bannertool makesmdh -s "Tama3DS" -l "IrDA sender for Tamagotchi" -p "@Yun21305" \
+	@bannertool makesmdh -s "Tama3DS" -l "Tamagotchi P's and 4U transfer tool" -p "@Yun21305" \
 		-i $(ASSETS)/icon.png -o $(BUILD)/icon.icn
 	@bannertool makebanner -ci $(ASSETS)/banner.cgfx -a $(ASSETS)/banner.wav -o $(BUILD)/banner.bnr
 	@makerom -f cia -o $(OUTPUT).cia -elf $(OUTPUT).elf -rsf $(TOPDIR)/app.rsf \
 		-target t -exefslogo -icon $(BUILD)/icon.icn -banner $(BUILD)/banner.bnr \
-		-major 1 -minor 0 -micro 0 -DAPP_UNIQUE_ID=$(APP_UNIQUE_ID)
+		-major 1 -minor 1 -micro 0 -DAPP_UNIQUE_ID=$(APP_UNIQUE_ID)
 	@echo built ... $(notdir $(OUTPUT)).cia
 endif

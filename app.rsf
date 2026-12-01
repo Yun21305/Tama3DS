@@ -120,6 +120,8 @@ AccessControlInfo:
     - gsp::Gpu
     - hid:USER
     - ir:u
+    - i2c::NFC
+    - gpio:NFC
     - ndm:u
     - ptm:u
     - dsp::DSP
