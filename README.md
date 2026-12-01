@@ -1,8 +1,6 @@
 # Tama3DS
 
-Send Tamagotchi P's download items from 3DS over infrared (IrDA OBEX),
-the same way IrDA phones / USB IrDA dongles do.
-(maybe it can be used for iD, iD L too)
+Send downloadable content from a Nintendo 3DS to Tamagotchi P’s, iD and iD L via infrared, or to Tamagotchi 4U and 4U+ via NFC on a New Nintendo 3DS-family system.
 
 
 
@@ -30,15 +28,58 @@ Download `Tama3DS.3dsx` from the [Releases](../../releases) page, put it into `s
 
 
 
+## SD card setup
+
+Create a folder named `tama` at the root of your SD card (`sdmc:/tama/`) and place your downloaded item files (`.jpg`) inside. You can use subfolders to organize your collection.
+
+**Already using Tama3DS?** You can keep your existing layout. If `tama/` contains neither a `Ps/` nor a `4U/` folder, both modes browse the same collection.
+
+To keep infrared and NFC items separate, organize your files like this:
+
+```text
+SD card/
+└── tama/
+    ├── Ps/              ← infrared items
+    │   ├── P's/
+    │   ├── iD/
+    │   └── iD L/
+    └── 4U/              ← NFC items for 4U and 4U+
+        ├── Toys/
+        └── Wallpapers/
+```
+
+- Creating **either** `Ps/` or `4U/` enables separate browsing. If you switch to this layout, move your existing infrared items and folders into `Ps/` and your NFC items into `4U/`.
+- The two mode folder names are case-insensitive (`Ps`, `PS`, and `ps` all work, as do `4U` and `4u`). The subfolders shown inside them are optional and can have any names you like.
+- Each mode remembers where you last browsed.
+
+Keep item JPGs in their original form. Re-saving one in an image editor can remove the item data embedded in the file.
+
 ## Usage
 
-1. Put item files (.jpg) in sdmc:/tama/. Create the tama folder in the root of your SD card if it doesn’t already exist. Sub-folders are supported and can be created freely to organize items into categories. 
-2. On the P's: Download → wait screen. Point the IR windows at each other.
-3. Select a file and press A to send.
+Tap the mode switch at the bottom of the 3DS touch screen to choose **P’s** for infrared or **4U** for NFC.
 
-Controls: Up/Down select, Left/Right page, A open/send, B back,
-SELECT about & settings (debug log on/off), START exit (hold START to abort a transfer).  
- .txt files can also be viewed.
+### Infrared — P’s, iD, and iD L
+
+1. On your Tamagotchi, open the download menu and leave it on the waiting screen.
+2. Point the infrared windows of the 3DS and the Tamagotchi at each other.
+3. In **P’s** mode on the 3DS, select an item and press **A** to send. Keep the infrared windows aligned until the transfer finishes.
+
+### NFC — 4U and 4U+
+
+NFC transfers require a New Nintendo 3DS-family system with built-in NFC.
+
+1. On your Tamagotchi, open the connection menu and highlight **4U App**.
+2. In **4U** mode on the 3DS, select an item and press **A** to start.
+3. Confirm **4U App** on your Tamagotchi, then hold it close to the center of the 3DS touch screen. Keep it in place until the Tamagotchi confirms receipt.
+
+## Controls
+
+- **Up / Down** — select a file or folder.
+- **Left / Right** — move one page.
+- **A** — open a folder, view a `.txt` file, or send an item.
+- **B** — go back.
+- **SELECT** — open About & Settings, including the debug log option.
+- **START** — hold during a transfer to cancel. In the `.3dsx` version, press START in the file browser to return to the Homebrew Launcher.
 
 
 ## Build
@@ -71,6 +112,14 @@ Requires devkitPro with `3ds-dev` (libctru, citro2d, citro3d) and
 ## License
 
 The PspIrDA / BlauLogic code keeps its original license (see `COPYRIGHT`).
+
+
+## Where to find items
+
+- [TamaPlanet Downloads](https://tamaplanet.com/component/content/category/downloads) — Choose your Tamagotchi model to browse downloads for iD, iD L, P’s, or 4U.
+- [Fuzzy N Chic — Tamagotchi P’s resources](https://www.fuzzy-n-chic.com/tamaps.html) — For P’s.
+
+  Thank you to the people behind TamaPlanet and Fuzzy N Chic for collecting, organizing, and sharing these resources with the Tamagotchi community!
 
 
 
