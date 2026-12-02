@@ -1,5 +1,7 @@
 # Tama3DS
 
+**English** · [繁體中文](README.zh.md) ·
+
 Send downloadable content from a Nintendo 3DS to Tamagotchi P’s, iD and iD L via infrared, or to Tamagotchi 4U and 4U+ via NFC on a New Nintendo 3DS-family system.
 
 
