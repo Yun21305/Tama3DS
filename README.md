@@ -1,12 +1,13 @@
 # Tama3DS
 
-**English** · [中文](README.zh.md) ·
+**English** · [中文](README.zh.md) · [日本語](README.ja.md)
 
 Send downloadable content from a Nintendo 3DS to Tamagotchi P’s, iD and iD L via infrared, or to Tamagotchi 4U and 4U+ via NFC on a New Nintendo 3DS-family system.
 
 
 
 ![Tama3DS](Tama3DS.gif)
+
 Made by @Yun21305, 2026.
 
 
@@ -41,11 +42,11 @@ To keep infrared and NFC items separate, organize your files like this:
 ```text
 SD card/
 └── tama/
-    ├── Ps/              ← infrared IrDA items
+    ├── Ps/              ← infrared items
     │   ├── P's/
     │   ├── iD/
     │   └── iD L/
-    └── 4U/              ← infrared NFC items
+    └── 4U/              ← NFC items for 4U and 4U+
         ├── Toys/
         └── Wallpapers/
 ```

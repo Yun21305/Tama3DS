@@ -1,10 +1,11 @@
 # Tama3DS
 
-[English](README.md) · **中文** · 
+[English](README.md) · **中文** · [日本語](README.ja.md)
 
 本項目讓你可以使用Nintendo 3DS將資源透過紅外線傳送到Tamagotchi P’s、iD 和 iD L，或使用New Nintendo 3DS系列主機透過NFC將資源傳送到Tamagotchi 4U和4U+。
 
 ![Tama3DS](Tama3DS.gif)
+
 Made by @Yun21305, 2026.
 
 > **非商業使用**：本專案禁止轉售或用於任何形式的商業活動。
@@ -133,7 +134,7 @@ PspIrDA／BlauLogic的程式碼保留原有授權，詳見 `COPYRIGHT`。
 <details>
 <summary>查看讚賞碼</summary>
 <br>
-<img src="wechat-qr.jpg" width="240" alt="WeChat讚賞碼">
+<img src="wechat-qr.jpg” width="240" alt="🤍">
 </details>
 
 ---
