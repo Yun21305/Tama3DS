@@ -133,7 +133,7 @@ PspIrDA／BlauLogic的程式碼保留原有授權，詳見 `COPYRIGHT`。
 <details>
 <summary>查看讚賞碼</summary>
 <br>
-<img src="wechat-qr.jpg” width="240" alt="🤍">
+<img src="wechat-qr.jpg" width="240" alt="🤍">
 </details>
 
 ---
