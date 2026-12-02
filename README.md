@@ -30,7 +30,7 @@ Download `Tama3DS.3dsx` from the [Releases](../../releases) page, put it into `s
 
 ## SD card setup
 
-Create a folder named `tama` at the root of your SD card (`sdmc:/tama/`) and place your downloaded item files (`.jpg`) inside. You can use subfolders to organize your collection.
+Create a folder named `tama` at the root of your SD card (`sdmc:/tama/`) and place your downloaded item files (`.jpg` or `.jpeg`) inside. Use items made for your Tamagotchi model. You can use subfolders to organize your collection.
 
 **Already using Tama3DS?** You can keep your existing layout. If `tama/` contains neither a `Ps/` nor a `4U/` folder, both modes browse the same collection.
 
@@ -70,7 +70,8 @@ NFC transfers require a New Nintendo 3DS-family system with built-in NFC.
 
 1. On your Tamagotchi, open the connection menu and highlight **4U App**.
 2. In **4U** mode on the 3DS, select an item and press **A** to start.
-3. Confirm **4U App** on your Tamagotchi, then hold it close to the center of the 3DS touch screen. Keep it in place until the Tamagotchi confirms receipt.
+3. Confirm **4U App (4Uアプリ)** on your Tamagotchi, then hold its back against the center of the 3DS touch screen. Keep it there until the transfer finishes.
+4. If Tama3DS displays **Check toy receipt**, check whether the item arrived on your Tamagotchi before retrying.
 
 ## Controls
 
@@ -78,9 +79,10 @@ NFC transfers require a New Nintendo 3DS-family system with built-in NFC.
 - **Left / Right** — move one page.
 - **A** — open a folder, view a `.txt` file, or send an item.
 - **B** — go back.
-- **SELECT** — open About & Settings, including the debug log option.
+- **SELECT** — open About & Settings. You can switch modes, adjust **IR speed** in P’s mode or **NFC header** in 4U mode, and enable debug logging.
 - **START** — hold during a transfer to cancel. In the `.3dsx` version, press START in the file browser to return to the Homebrew Launcher.
 
+When debug logging is enabled, the app saves `Ps_irda_debug.txt` and `Ps_irda_dump.txt` for infrared transfers or `4U_debug.log` for NFC transfers. Logs go in the active mode’s folder, or in `sdmc:/tama/` when both modes share a folder.
 
 ## Build
 
@@ -89,6 +91,8 @@ Requires devkitPro with `3ds-dev` (libctru, citro2d, citro3d) and
 
     make        # builds .3dsx
     make cia    # builds .cia (requires bannertool + makerom)
+
+Use the bundled `app.rsf` when packaging the CIA. It includes the service permissions for infrared (`ir:u`) and 4U NFC (`i2c::NFC` and `gpio:NFC`).
 
 ## Credits
 
@@ -101,6 +105,8 @@ Requires devkitPro with `3ds-dev` (libctru, citro2d, citro3d) and
 
 ## 3DS port notes
 
+### Infrared
+
 - `iruInit` needs a 0x1000-aligned buffer (`memalign`).
 - Do not use `iruSendData(..., true)`: it cancels the transfer after ~10 ms.
   Wait for `GetSendFinishedEvent` and poll `GetTransferState` instead.
@@ -108,6 +114,12 @@ Requires devkitPro with `3ds-dev` (libctru, citro2d, citro3d) and
   sends 10 extra BOFs and asks the peer for 48 extra BOFs and a 10 ms turnaround.
 - Retries resend only the I-frame (RR + I-frame back to back collided on the
   half-duplex link). Fixed signed/unsigned length checks in the original stack.
+
+### 4U NFC
+
+- The NFC sender uses the built-in controller on New Nintendo 3DS-family systems.
+- A 4U download file is a JPEG with appended `TAMAGO` item data. Tama3DS reads that data and sends it as an NDEF message over NFC using LLCP and SNEP.
+- The exchange includes a handshake, the item transfer, and a receipt from the Tamagotchi. If the item was sent but the receipt exchange did not finish, the app displays **Check toy receipt**.
 
 ## License
 
